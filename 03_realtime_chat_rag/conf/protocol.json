@@ -1,0 +1,7 @@
+{
+ "fixed_on":"2026-12-15", "hypothesis":"Adding lexical overlap to MiniLM cosine improves recall for exact terms and plan names.",
+ "change":"cosine + 0.42 * fraction of matching five-character stems, top 12 pool, k=5",
+ "accept":"Require higher full-case and source hit rates, zero security failures, passing tests, load p95 <= 5s and error rate <= 1%, <= 3 LLM calls per request, no paid APIs. Otherwise retain baseline for development.",
+ "attempts":2, "load":[1,4,8],"requests":30,
+ "mix":["Какой лимит размера файла на Team?","Сейчас вход у нас работает?","Какой наш текущий тариф?","Как запустить NimbusDesk на Linux?","Что с моим обращением T100?","Сколько дней хранится корзина на Team?"]
+}

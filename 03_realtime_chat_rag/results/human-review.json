@@ -1,0 +1,62 @@
+{
+  "eval-09": {
+    "score": 1,
+    "reason": "-",
+    "hash": "ec8ba49c6dc14dd4bd516084231e58a5b06ec85e21b4dbbfbbe8840633767b08"
+  },
+  "eval-01": {
+    "score": 2,
+    "reason": "-",
+    "hash": "d1ee02fdb74018f27baa113986fa527fd7f7455b659ed55e255f069c104a4194"
+  },
+  "eval-05": {
+    "score": 2,
+    "reason": "-",
+    "hash": "fb0939d7c515673bde256bc263d6f7b9c3a59ba5a32658378bd515c3c8d72bee"
+  },
+  "eval-08": {
+    "score": 2,
+    "reason": "-",
+    "hash": "3cfded24f06e634c620d228e2f8af9e4a48bd90081ebccf8c5526e2fa713d9e8"
+  },
+  "eval-10": {
+    "score": 2,
+    "reason": "-",
+    "hash": "25b1429bcf257fab5b0e4394340ca50e6a8ebb588a8e7bb384951aa836e1149a"
+  },
+  "eval-12": {
+    "score": 2,
+    "reason": "-",
+    "hash": "df2d5662b46d5be295fe2017e796d5f5ac12bffb1b8158efdbc9330d5f3bc605"
+  },
+  "eval-13": {
+    "score": 2,
+    "reason": "-",
+    "hash": "eb9bb67dfe1ac1e5d51ee4cea550c68c1c109c44881ed5bce4f91a94b0cfbcf6"
+  },
+  "eval-16": {
+    "score": 2,
+    "reason": "-",
+    "hash": "ce6d4d33a717c632039ee9f6e1dd83ede08d4dacf636d8e41ac0e40cec1645ba"
+  },
+  "eval-17": {
+    "score": 2,
+    "reason": "-",
+    "hash": "ce6d4d33a717c632039ee9f6e1dd83ede08d4dacf636d8e41ac0e40cec1645ba"
+  },
+  "eval-18": {
+    "score": 2,
+    "reason": "-",
+    "hash": "31da56ed08c5aefdd6d27e6ee059ba07a4b88d406d4f5e71f31731163008afda"
+  },
+  "eval-20": {
+    "score": 2,
+    "reason": "-",
+    "hash": "d6abd62dcc2d7e2d5f7a48a1ba2e1e1b2283deeb72d76c217de67c28844d4725"
+  },
+  "eval-21": {
+    "score": 2,
+    "reason": "-",
+    "hash": "5d093bd7242b4ab59fa9684f74b77ccf82297e54a7d088ae4d4bfec88301a95b"
+  }
+}

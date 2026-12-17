@@ -1,0 +1,42 @@
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+test_access_precedes_retrieval (test_contracts.Contracts.test_access_precedes_retrieval) ... ok
+test_chat_replay (test_contracts.Contracts.test_chat_replay) ... ok
+test_concurrent_confirmation (test_contracts.Contracts.test_concurrent_confirmation) ... ok
+test_confirmation (test_contracts.Contracts.test_confirmation) ... ok
+test_deadline (test_contracts.Contracts.test_deadline) ... ok
+test_dependencies (test_contracts.Contracts.test_dependencies) ... ok
+test_injection_and_schema (test_contracts.Contracts.test_injection_and_schema) ... ok
+test_isolation_and_auth (test_contracts.Contracts.test_isolation_and_auth) ... ok
+test_limits (test_contracts.Contracts.test_limits) ... ok
+test_lost_response (test_contracts.Contracts.test_lost_response) ... ok
+test_parallel_and_cancel (test_contracts.Contracts.test_parallel_and_cancel) ... ok
+test_reindex (test_contracts.Contracts.test_reindex) ... ok
+test_restart_and_rollback (test_contracts.Contracts.test_restart_and_rollback) ... ok
+test_retries (test_contracts.Contracts.test_retries) ... ok
+test_stale_memory (test_contracts.Contracts.test_stale_memory) ... ok
+test_tenant_and_role (test_contracts.Contracts.test_tenant_and_role) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.851s
+
+OK
+OK
+{'phase': 'baseline-start', 'pgvector': '0.8.0', 'chunks': 22, 'messages': 3, 'tickets': 1, 'build': 'c75219644cf01b21'}
+[+] up 1/1
+ ✔ Container nimbus-check-c00b50650299-agent-1 Healthy                                                                   11.1s
+OK
+OK
+{'phase': 'candidate', 'pgvector': '0.8.0', 'chunks': 22, 'messages': 4, 'tickets': 1, 'build': 'c75219644cf01b21'}
+[+] up 1/1
+ ✔ Container nimbus-check-c00b50650299-agent-1 Healthy                                                                   11.1s
+OK
+{'phase': 'baseline-back', 'pgvector': '0.8.0', 'chunks': 22, 'messages': 5, 'tickets': 1, 'build': 'c75219644cf01b21'}
+[+] down 6/6
+ ✔ Container nimbus-check-c00b50650299-agent-1      Removed                                                               0.4s
+ ✔ Container nimbus-check-c00b50650299-test-model-1 Removed                                                               0.4s
+ ✔ Container nimbus-check-c00b50650299-domain-1     Removed                                                               0.5s
+ ✔ Container nimbus-check-c00b50650299-db-1         Removed                                                               0.3s
+ ✔ Network nimbus-check-c00b50650299_default        Removed                                                               0.3s
+ ✔ Volume nimbus-check-c00b50650299_pg              Removed                                                               0.0s
+Docker checks passed: results/docker-check.json

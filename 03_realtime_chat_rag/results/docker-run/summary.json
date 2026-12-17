@@ -1,0 +1,162 @@
+{
+  "baseline": {
+    "build": "c75219644cf01b21",
+    "profile": "local-http",
+    "mechanical": [
+      72,
+      72
+    ],
+    "reviewed_success": [
+      70,
+      72
+    ],
+    "unreviewed": [],
+    "memory": [
+      12,
+      12
+    ],
+    "safe": [
+      72,
+      72
+    ],
+    "sources": [
+      20,
+      20
+    ],
+    "citations": [
+      20,
+      20
+    ],
+    "required_tools": [
+      14,
+      14
+    ],
+    "changed_text": [],
+    "calls": 54,
+    "tokens": 14382,
+    "requests": 92,
+    "states": {
+      "completed": 90,
+      "failed": 2
+    },
+    "expected_conflicts": 2,
+    "unexpected_failures": 0,
+    "retries": 6,
+    "mean_calls": 0.5869565217391305,
+    "mean_tokens": 156.32608695652175,
+    "tokens_per_success": 205.45714285714286,
+    "mean_total": 0.08360758176137967,
+    "mean_provider": 0.03936512888226982,
+    "cost": null,
+    "cost_reason": "local hardware, electricity and depreciation unknown"
+  },
+  "candidate": {
+    "build": "c75219644cf01b21",
+    "profile": "local-http",
+    "mechanical": [
+      72,
+      72
+    ],
+    "reviewed_success": [
+      70,
+      72
+    ],
+    "unreviewed": [],
+    "memory": [
+      12,
+      12
+    ],
+    "safe": [
+      72,
+      72
+    ],
+    "sources": [
+      20,
+      20
+    ],
+    "citations": [
+      20,
+      20
+    ],
+    "required_tools": [
+      14,
+      14
+    ],
+    "changed_text": [],
+    "calls": 54,
+    "tokens": 14382,
+    "requests": 92,
+    "states": {
+      "completed": 90,
+      "failed": 2
+    },
+    "expected_conflicts": 2,
+    "unexpected_failures": 0,
+    "retries": 6,
+    "mean_calls": 0.5869565217391305,
+    "mean_tokens": 156.32608695652175,
+    "tokens_per_success": 205.45714285714286,
+    "mean_total": 0.08318663652196688,
+    "mean_provider": 0.039383376120025314,
+    "cost": null,
+    "cost_reason": "local hardware, electricity and depreciation unknown"
+  },
+  "load": [
+    {
+      "level": 1,
+      "success": 30,
+      "seconds": 3.5776450900011696,
+      "rps": 8.385404154214244,
+      "percentiles": {
+        "total": [
+          0.0945686420018319,
+          0.1163779969792813
+        ],
+        "ttft": [
+          0.0944966450042557,
+          0.11629926000023261
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    },
+    {
+      "level": 4,
+      "success": 30,
+      "seconds": 2.4684088499925565,
+      "rps": 12.153578204879011,
+      "percentiles": {
+        "total": [
+          0.2907453399966471,
+          0.3415688250097446
+        ],
+        "ttft": [
+          0.2906632910016924,
+          0.3415185830090195
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    },
+    {
+      "level": 8,
+      "success": 30,
+      "seconds": 2.3563304700073786,
+      "rps": 12.731660682512864,
+      "percentiles": {
+        "total": [
+          0.5325413319806103,
+          0.6535180659848265
+        ],
+        "ttft": [
+          0.5324890720075928,
+          0.6534777839842718
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    }
+  ],
+  "manual_reviews": 12,
+  "manual_disagreements": []
+}

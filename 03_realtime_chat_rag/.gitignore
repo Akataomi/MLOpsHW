@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.db
+results/rerun/
+!results/evidence/
+!results/evidence/*.log
+!results/evidence/*.json
+!results/docker-run/
+!results/docker-run/*.json
+!results/docker-run/*.csv
+!results/attempts.csv
+!results/human-review.json

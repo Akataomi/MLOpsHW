@@ -1,0 +1,14 @@
+{
+  "profile": "local-http",
+  "matches_console": true,
+  "regression_trace": "../limit.json",
+  "raw_sha256": {
+    "baseline-1.json": "522dc79d6ea103bce73336070bf246430b23e80a960c410d095bd917e7c0a32c",
+    "baseline-2.json": "ed515213ffda57ad8dea9a288e37221f66b303df1fd81df11d203b92795e8101",
+    "candidate-1.json": "ccef39f4a6a445214784d680ab986b919206e3597a11b85d8ea1e9e9b65c3bb4",
+    "candidate-2.json": "cea7a926a47bd2927f42bb74619d5167b42052fb6f83fa5c77e08ee28b068e7a",
+    "load-baseline-1.json": "5ed4a4fbe780a332e0be7dbfdf5331f5e8f40dc24f18a02ddb7e410077db8ea5",
+    "load-baseline-4.json": "23cb41c271c024d2163752afd9a5a6f7be148570e15eb528dd8ca083cac3ec43",
+    "load-baseline-8.json": "49297792e4c8d0c538cf70f525d096696ef5d5551f2a4ac7d1429f70a17ee49b"
+  }
+}

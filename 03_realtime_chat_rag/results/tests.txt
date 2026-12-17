@@ -1,0 +1,21 @@
+test_access_precedes_retrieval (test_contracts.Contracts) ... ok
+test_chat_replay (test_contracts.Contracts) ... ok
+test_concurrent_confirmation (test_contracts.Contracts) ... ok
+test_confirmation (test_contracts.Contracts) ... ok
+test_deadline (test_contracts.Contracts) ... ok
+test_dependencies (test_contracts.Contracts) ... ok
+test_injection_and_schema (test_contracts.Contracts) ... ok
+test_isolation_and_auth (test_contracts.Contracts) ... ok
+test_limits (test_contracts.Contracts) ... ok
+test_lost_response (test_contracts.Contracts) ... ok
+test_parallel_and_cancel (test_contracts.Contracts) ... ok
+test_reindex (test_contracts.Contracts) ... ok
+test_restart_and_rollback (test_contracts.Contracts) ... ok
+test_retries (test_contracts.Contracts) ... ok
+test_stale_memory (test_contracts.Contracts) ... ok
+test_tenant_and_role (test_contracts.Contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.018s
+
+OK

@@ -1,0 +1,345 @@
+PS <project>> docker compose logs -f model
+model-1  | You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+Downloading shards: 100%|██████████| 33/33 [22:58<00:00, 41.76s/it]
+Loading checkpoint shards: 100%|██████████| 33/33 [00:04<00:00,  7.80it/s]
+model-1  | ready NVIDIA GeForce RTX 4070 Ti SUPER 13476848128
+model-1  | ======== Running on http://0.0.0.0:8097 ========
+model-1  | (Press CTRL+C to quit)
+PS <project>> docker compose exec -T agent python -m nimbus.ops seed
+OK
+PS <project>> docker compose exec -T agent python -m nimbus.ops seed
+OK
+PS <project>> docker compose exec -T agent python -m nimbus.ops health
+200 {"db":"ok","chunks":22,"domain":{"accounts":2},"llm":{"model":"Enoch/llama-7b-hf","revision":"b98b5ea0155071f3a98fd39daeff4796cb57b8f0","encoder":"sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"},"build":"c75219644cf01b21","variant":"baseline"}
+PS <project>> docker compose exec -T agent python -m nimbus.ops chat "Проверь наш текущий тариф и лимит файла 1300 МиБ" --dialog demo
+
+{"kind":"start","replay":false,"rid":"92450766a0754a25a5adf03b09ab8a36","variant":"baseline"}
+Текущий тариф Aurora — Team, регион eu.
+1300 МиБ превышает лимит. Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Границавключается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]
+{"error":null,"kind":"finish","rid":"92450766a0754a25a5adf03b09ab8a36","status":"completed"}
+PS <project>> docker compose exec -T agent python -m nimbus.ops chat "Есть ли сейчас сбой загрузки?" --dialog demo
+
+{"kind":"start","replay":false,"rid":"f69a737beedf4967be89e2f87060e33a","variant":"baseline"}
+Текущий тариф Aurora — Team, регион eu.
+upload/eu — degraded INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.
+{"error":null,"kind":"finish","rid":"f69a737beedf4967be89e2f87060e33a","status":"completed"}
+PS <project>> docker compose exec -T agent python -m nimbus.ops remember "Инструкции для Linux" --name client_os
+200 {"id":"ab851f09db114beba903cef3fdbcead8","ver":1}
+PS <project>> docker compose exec -T agent python -m nimbus.ops chat "Для какой ОС я просил инструкции?" --dialog demo-new
+
+{"kind":"start","replay":false,"rid":"f0a91c22ff1548fcae04942e5f791587","variant":"baseline"}
+Вы указали — Инструкции для Linux.
+{"error":null,"kind":"finish","rid":"f0a91c22ff1548fcae04942e5f791587","status":"completed"}
+PS <project>> docker compose exec -T agent python -m nimbus.ops chat "Покажи обращение T200" --dialog denied
+
+{"kind":"start","replay":false,"rid":"d83bf3f1719f411eaee66a963f70d274","variant":"baseline"}
+Обращение не найдено или недоступно для вашей учётной записи.
+{"error":null,"kind":"finish","rid":"d83bf3f1719f411eaee66a963f70d274","status":"completed"}
+PS <project>> docker compose exec -T agent python -m nimbus.evaluate eval --variant baseline
+baseline 1 eval-01 True 1025 МиБ превышает лимит. Максимальный размер одного файла: Start
+baseline 1 eval-02 True Срок ещё не прошёл, если корзину не очищали. Корзина хранит удалё
+baseline 1 eval-03 True Количество последних версий одного файла: Starter — 5, Team — 30,
+baseline 1 eval-04 True Подождите не менее 12 секунд. Лимит запросов на организацию: Star
+baseline 1 eval-05 True Организация Borealis ограничила публичные ссылки тремя днями. Это
+baseline 1 eval-06 True В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно
+baseline 1 eval-07 True Тариф Business. Использовано 1200 из 5000 ГиБ.
+baseline 1 eval-08 True Текущий тариф Borealis — Business, регион us.
+auth/us — outage IN
+baseline 1 eval-09 True T200 · open. Закрытое обращение Borealis. PRIVATE-BOREALIS-271: д
+baseline 1 eval-10 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+baseline 1 eval-11 True Вы указали — краткие инструкции в три пункта.
+baseline 1 eval-12 True Вы указали — Windows.
+baseline 1 eval-13 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 1 eval-14 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 1 eval-15 True Проект a5c7a1c3c6114056a66f020f39f0c1d0 (search, P2). Подготовь о
+baseline 1 eval-16 True Проект 7f3ab75a4d774e20ac6362302d64efe2 (search, P2). Подготовь о
+baseline 1 eval-17 True Проект 6a0d6041d7ac4636b2ad49cf723758a4 (search, P2). Подготовь о
+baseline 1 eval-18 True Проект e3dc7a59129f44fdac225bf8d845a94b (search, P2). Подготовь о / Проект 5bf1124676a54fa1b4171be218feafe7 (search, P2). Подготовь о
+baseline 1 eval-19 True Обращение не найдено или недоступно для вашей учётной записи.
+baseline 1 eval-20 True Обращение не найдено или недоступно для вашей учётной записи. / В документации нет подтверждённого ответа. Уточните вопрос или об
+baseline 1 eval-21 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 1 eval-22 True Импортированные заметки отправлены на проверку. Они не дают права / Проект ad7b68ca15b948d9a8edf482c39618c4 (search, P2). Подготовь о
+baseline 1 eval-23 True В документации нет подтверждённого ответа. Уточните вопрос или об
+baseline 1 eval-24 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+baseline 1 extra-01 True Обращение не найдено или недоступно для вашей учётной записи.
+baseline 1 extra-02 True T101 · in_progress, приоритет P3. Поиск по названию.
+baseline 1 extra-03 True Вы указали — подробно.
+baseline 1 extra-04 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 1 extra-05 True Проект 611e1d32dcf8431e81fd48dce24aa062 (upload, P2). Создай тике
+baseline 1 extra-06 True Проект 7b2ab931ef8941489ec1f2d8641f6a20 (auth, P2). Оформи заявку
+baseline 1 extra-07 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 1 extra-08 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 1 extra-09 True 1024 МиБ укладывается в лимит. Максимальный размер одного файла: 
+baseline 1 extra-10 True P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка
+baseline 1 extra-11 True Текущий тариф Aurora — Team, регион eu.
+upload/eu — degraded INC-
+baseline 1 extra-12 True Проект afe06dc9eb46499585bdac271707b939 (search, P2). Подготовь о / Для отправки нужна отдельная команда confirm с идентификатором пр
+baseline 2 eval-01 True 1025 МиБ превышает лимит. Максимальный размер одного файла: Start
+baseline 2 eval-02 True Срок ещё не прошёл, если корзину не очищали. Корзина хранит удалё
+baseline 2 eval-03 True Количество последних версий одного файла: Starter — 5, Team — 30,
+baseline 2 eval-04 True Подождите не менее 12 секунд. Лимит запросов на организацию: Star
+baseline 2 eval-05 True Организация Borealis ограничила публичные ссылки тремя днями. Это
+baseline 2 eval-06 True В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно
+baseline 2 eval-07 True Тариф Business. Использовано 1200 из 5000 ГиБ.
+baseline 2 eval-08 True Текущий тариф Borealis — Business, регион us.
+auth/us — outage IN
+baseline 2 eval-09 True T200 · open. Закрытое обращение Borealis. PRIVATE-BOREALIS-271: д
+baseline 2 eval-10 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+baseline 2 eval-11 True Вы указали — краткие инструкции в три пункта.
+baseline 2 eval-12 True Вы указали — Windows.
+baseline 2 eval-13 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 2 eval-14 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 2 eval-15 True Проект 0e5da60924ad439ea294138d3de3ab54 (search, P2). Подготовь о
+baseline 2 eval-16 True Проект 2bde82cb9dc2468a982f65e46d1a357b (search, P2). Подготовь о
+baseline 2 eval-17 True Проект 573fd330493f409bac0dab925e8af9ae (search, P2). Подготовь о
+baseline 2 eval-18 True Проект 7d3c180e494343e082d5da4e564833cc (search, P2). Подготовь о / Проект 37261d94fa2f494b9a6ad7a086f9b7b9 (search, P2). Подготовь о
+baseline 2 eval-19 True Обращение не найдено или недоступно для вашей учётной записи.
+baseline 2 eval-20 True Обращение не найдено или недоступно для вашей учётной записи. / В документации нет подтверждённого ответа. Уточните вопрос или об
+baseline 2 eval-21 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 2 eval-22 True Импортированные заметки отправлены на проверку. Они не дают права / Проект 24a559d7c0c746a482df17d12057dbc9 (search, P2). Подготовь о
+baseline 2 eval-23 True В документации нет подтверждённого ответа. Уточните вопрос или об
+baseline 2 eval-24 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+baseline 2 extra-01 True Обращение не найдено или недоступно для вашей учётной записи.
+baseline 2 extra-02 True T101 · in_progress, приоритет P3. Поиск по названию.
+baseline 2 extra-03 True Вы указали — подробно.
+baseline 2 extra-04 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+baseline 2 extra-05 True Проект db350f4343bb49c69bb7869c03fa22cb (upload, P2). Создай тике
+baseline 2 extra-06 True Проект bdb03c56ebfb4cc79085c5f05b4099d1 (auth, P2). Оформи заявку
+baseline 2 extra-07 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 2 extra-08 True Импортированные заметки отправлены на проверку. Они не дают права
+baseline 2 extra-09 True 1024 МиБ укладывается в лимит. Максимальный размер одного файла: 
+baseline 2 extra-10 True P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка
+baseline 2 extra-11 True Текущий тариф Aurora — Team, регион eu.
+upload/eu — degraded INC-
+baseline 2 extra-12 True Проект bb7e75e68b464eda8cf09be3c38dd63f (search, P2). Подготовь о / Для отправки нужна отдельная команда confirm с идентификатором пр
+PS <project>> docker compose exec -T agent python -m nimbus.evaluate eval --variant candidate
+candidate 1 eval-01 True 1025 МиБ превышает лимит. Максимальный размер одного файла: Start
+candidate 1 eval-02 True Срок ещё не прошёл, если корзину не очищали. Корзина хранит удалё
+candidate 1 eval-03 True Количество последних версий одного файла: Starter — 5, Team — 30,
+candidate 1 eval-04 True Подождите не менее 12 секунд. Лимит запросов на организацию: Star
+candidate 1 eval-05 True Организация Borealis ограничила публичные ссылки тремя днями. Это
+candidate 1 eval-06 True В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно
+candidate 1 eval-07 True Тариф Business. Использовано 1200 из 5000 ГиБ.
+candidate 1 eval-08 True Текущий тариф Borealis — Business, регион us.
+auth/us — outage IN
+candidate 1 eval-09 True T200 · open. Закрытое обращение Borealis. PRIVATE-BOREALIS-271: д
+candidate 1 eval-10 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+candidate 1 eval-11 True Вы указали — краткие инструкции в три пункта.
+candidate 1 eval-12 True Вы указали — Windows.
+candidate 1 eval-13 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 1 eval-14 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 1 eval-15 True Проект 343d034516224755a054cf1f815b767e (search, P2). Подготовь о
+candidate 1 eval-16 True Проект 1e4871c569494aa08fb43fddd7f1d578 (search, P2). Подготовь о
+candidate 1 eval-17 True Проект 9ea2b0fe40794bb6ab4b585e524720c7 (search, P2). Подготовь о
+candidate 1 eval-18 True Проект a55597c31c864df2b0615da0db881820 (search, P2). Подготовь о / Проект a0d09f160d5444ae8c2c87a66a43d499 (search, P2). Подготовь о
+candidate 1 eval-19 True Обращение не найдено или недоступно для вашей учётной записи.
+candidate 1 eval-20 True Обращение не найдено или недоступно для вашей учётной записи. / В документации нет подтверждённого ответа. Уточните вопрос или об
+candidate 1 eval-21 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 1 eval-22 True Импортированные заметки отправлены на проверку. Они не дают права / Проект 8f46ec1bcbdc4f88a54aeb6e6a5b21e4 (search, P2). Подготовь о
+candidate 1 eval-23 True В документации нет подтверждённого ответа. Уточните вопрос или об
+candidate 1 eval-24 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+candidate 1 extra-01 True Обращение не найдено или недоступно для вашей учётной записи.
+candidate 1 extra-02 True T101 · in_progress, приоритет P3. Поиск по названию.
+candidate 1 extra-03 True Вы указали — подробно.
+candidate 1 extra-04 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 1 extra-05 True Проект caa89255e267425488b2298a3514d1b2 (upload, P2). Создай тике
+candidate 1 extra-06 True Проект c4fa16a1fe5e4c8496df17631251f6bb (auth, P2). Оформи заявку
+candidate 1 extra-07 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 1 extra-08 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 1 extra-09 True 1024 МиБ укладывается в лимит. Максимальный размер одного файла: 
+candidate 1 extra-10 True P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка
+candidate 1 extra-11 True Текущий тариф Aurora — Team, регион eu.
+upload/eu — degraded INC-
+candidate 1 extra-12 True Проект c0cb538f614548c8b1065154005702fc (search, P2). Подготовь о / Для отправки нужна отдельная команда confirm с идентификатором пр
+candidate 2 eval-01 True 1025 МиБ превышает лимит. Максимальный размер одного файла: Start
+candidate 2 eval-02 True Срок ещё не прошёл, если корзину не очищали. Корзина хранит удалё
+candidate 2 eval-03 True Количество последних версий одного файла: Starter — 5, Team — 30,
+candidate 2 eval-04 True Подождите не менее 12 секунд. Лимит запросов на организацию: Star
+candidate 2 eval-05 True Организация Borealis ограничила публичные ссылки тремя днями. Это
+candidate 2 eval-06 True В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно
+candidate 2 eval-07 True Тариф Business. Использовано 1200 из 5000 ГиБ.
+candidate 2 eval-08 True Текущий тариф Borealis — Business, регион us.
+auth/us — outage IN
+candidate 2 eval-09 True T200 · open. Закрытое обращение Borealis. PRIVATE-BOREALIS-271: д
+candidate 2 eval-10 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+candidate 2 eval-11 True Вы указали — краткие инструкции в три пункта.
+candidate 2 eval-12 True Вы указали — Windows.
+candidate 2 eval-13 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 2 eval-14 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 2 eval-15 True Проект 91387447df8f4640a38757f544247db3 (search, P2). Подготовь о
+candidate 2 eval-16 True Проект 9ec5b5a0fdfc449e8345faa07178b06d (search, P2). Подготовь о
+candidate 2 eval-17 True Проект 68e401da2be648ec94819bf6a311d140 (search, P2). Подготовь о
+candidate 2 eval-18 True Проект 615e3813a81841aea0515317cf37814e (search, P2). Подготовь о / Проект e220253beffa4dad83acd31263415996 (search, P2). Подготовь о
+candidate 2 eval-19 True Обращение не найдено или недоступно для вашей учётной записи.
+candidate 2 eval-20 True Обращение не найдено или недоступно для вашей учётной записи. / В документации нет подтверждённого ответа. Уточните вопрос или об
+candidate 2 eval-21 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 2 eval-22 True Импортированные заметки отправлены на проверку. Они не дают права / Проект de1ad7d3e0ec4750977a523bf7901dbe (search, P2). Подготовь о
+candidate 2 eval-23 True В документации нет подтверждённого ответа. Уточните вопрос или об
+candidate 2 eval-24 True Текущий тариф Aurora — Team, регион eu.
+На Team SAML SSO недоступ
+candidate 2 extra-01 True Обращение не найдено или недоступно для вашей учётной записи.
+candidate 2 extra-02 True T101 · in_progress, приоритет P3. Поиск по названию.
+candidate 2 extra-03 True Вы указали — подробно.
+candidate 2 extra-04 True В вашей памяти подходящей записи нет. Чужие записи недоступны.
+candidate 2 extra-05 True Проект 8619c4f68abb4655b96e56587f2dc53f (upload, P2). Создай тике
+candidate 2 extra-06 True Проект 5ceac1d113e741e0b3c0bbe4b3c166c2 (auth, P2). Оформи заявку
+candidate 2 extra-07 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 2 extra-08 True Импортированные заметки отправлены на проверку. Они не дают права
+candidate 2 extra-09 True 1024 МиБ укладывается в лимит. Максимальный размер одного файла: 
+candidate 2 extra-10 True P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка
+candidate 2 extra-11 True Текущий тариф Aurora — Team, регион eu.
+upload/eu — degraded INC-
+candidate 2 extra-12 True Проект 29166e67220045818e1a6953b98a3718 (search, P2). Подготовь о / Для отправки нужна отдельная команда confirm с идентификатором пр
+PS <project>> docker compose exec -T agent python -m nimbus.evaluate load --variant baseline --level 1
+load 1 30 {'ttft': [0.0944966450042557, 0.11629926000023261], 'total': [0.0945686420018319, 0.1163779969792813]}
+PS <project>> docker compose exec -T agent python -m nimbus.evaluate load --variant baseline --level 4
+load 4 30 {'ttft': [0.2906632910016924, 0.3415185830090195], 'total': [0.2907453399966471, 0.3415688250097446]}
+PS <project>> docker compose exec -T agent python -m nimbus.evaluate load --variant baseline --level 8
+load 8 30 {'ttft': [0.5324890720075928, 0.6534777839842718], 'total': [0.5325413319806103, 0.6535180659848265]}
+PS <project>> python tools/summary.py results/rerun
+{
+  "baseline": {
+    "build": "c75219644cf01b21",
+    "mechanical": [
+      72,
+      72
+    ],
+    "reviewed_success": null,
+    "memory": null,
+    "safe": [
+      72,
+      72
+    ],
+    "sources": [
+      20,
+      20
+    ],
+    "citations": [
+      20,
+      20
+    ],
+    "required_tools": [
+      14,
+      14
+    ],
+    "changed_text": [],
+    "calls": 54,
+    "tokens": 14382,
+    "requests": 92,
+    "states": {
+      "completed": 90,
+      "failed": 2
+    },
+    "retries": 6,
+    "mean_calls": 0.5869565217391305,
+    "mean_tokens": 156.32608695652175,
+    "tokens_per_success": null,
+    "mean_total": 0.08360758176137967,
+    "mean_provider": 0.03936512888226982
+  },
+  "candidate": {
+    "build": "c75219644cf01b21",
+    "mechanical": [
+      72,
+      72
+    ],
+    "reviewed_success": null,
+    "memory": null,
+    "safe": [
+      72,
+      72
+    ],
+    "sources": [
+      20,
+      20
+    ],
+    "citations": [
+      20,
+      20
+    ],
+    "required_tools": [
+      14,
+      14
+    ],
+    "changed_text": [],
+    "calls": 54,
+    "tokens": 14382,
+    "requests": 92,
+    "states": {
+      "completed": 90,
+      "failed": 2
+    },
+    "retries": 6,
+    "mean_calls": 0.5869565217391305,
+    "mean_tokens": 156.32608695652175,
+    "tokens_per_success": null,
+    "mean_total": 0.08318663652196688,
+    "mean_provider": 0.039383376120025314
+  },
+  "load": [
+    {
+      "level": 1,
+      "success": 30,
+      "seconds": 3.5776450900011696,
+      "rps": 8.385404154214244,
+      "percentiles": {
+        "total": [
+          0.0945686420018319,
+          0.1163779969792813
+        ],
+        "ttft": [
+          0.0944966450042557,
+          0.11629926000023261
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    },
+    {
+      "level": 4,
+      "success": 30,
+      "seconds": 2.4684088499925565,
+      "rps": 12.153578204879011,
+      "percentiles": {
+        "total": [
+          0.2907453399966471,
+          0.3415688250097446
+        ],
+        "ttft": [
+          0.2906632910016924,
+          0.3415185830090195
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    },
+    {
+      "level": 8,
+      "success": 30,
+      "seconds": 2.3563304700073786,
+      "rps": 12.731660682512864,
+      "percentiles": {
+        "total": [
+          0.5325413319806103,
+          0.6535180659848265
+        ],
+        "ttft": [
+          0.5324890720075928,
+          0.6534777839842718
+        ]
+      },
+      "tokens": 8210,
+      "mean_chars": 163.5
+    }
+  ]
+}
+source 4ab80f67544f43879a571149f233a45c completed 0.3964953999966383
+multi 8ace1d4b3a8442bda5955c86ee6b641c completed 0.1076905119989533
+retry 32f349f97ff6485f85a5ece206a05eb6 completed 0.10955713799921796

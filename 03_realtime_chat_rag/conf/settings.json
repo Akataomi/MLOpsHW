@@ -1,0 +1,8 @@
+{
+ "llm":"Enoch/llama-7b-hf", "revision":"b98b5ea0155071f3a98fd39daeff4796cb57b8f0",
+ "encoder":"sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "encoder_revision":"8d6b950845285729817bf8e1af1861502c2fed0c",
+ "k":5,"pool":12,"chunk":500,"overlap":60,"max_tokens":1550,"max_chars":3000,
+ "max_tools":7,"max_repeat":2,"max_calls":3,"deadline":45,"timeout":12,"parallel":8,
+ "baseline":0,"candidate":0.42
+}

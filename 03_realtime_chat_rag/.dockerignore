@@ -1,0 +1,8 @@
+.env
+.venv
+.git
+results
+reports
+**/__pycache__
+*.db
+data/service_state.jsonl

@@ -1,0 +1,29 @@
+{
+  "model": "contract-test",
+  "checks": [
+    {
+      "phase": "baseline-start",
+      "pgvector": "0.8.0",
+      "chunks": 22,
+      "messages": 3,
+      "tickets": 1,
+      "build": "c75219644cf01b21"
+    },
+    {
+      "phase": "candidate",
+      "pgvector": "0.8.0",
+      "chunks": 22,
+      "messages": 4,
+      "tickets": 1,
+      "build": "c75219644cf01b21"
+    },
+    {
+      "phase": "baseline-back",
+      "pgvector": "0.8.0",
+      "chunks": 22,
+      "messages": 5,
+      "tickets": 1,
+      "build": "c75219644cf01b21"
+    }
+  ]
+}

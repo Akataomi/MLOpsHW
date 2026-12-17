@@ -1,0 +1,66 @@
+name: nimbus-hw03
+x-app: &app
+  build: .
+  environment: &env
+    DATABASE_URL: postgresql://nimbus:${DB_PASS}@db:5432/nimbus
+    DOMAIN_URL: http://domain:8001
+    DOMAIN_SECRET: ${DOMAIN_SECRET}
+    FAULTS: ${FAULTS:-0}
+    MODEL_URL: http://model:8097
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  domain:
+    <<: *app
+    command: ["uvicorn","nimbus.domain:factory","--factory","--host","0.0.0.0","--port","8001"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  agent:
+    <<: *app
+    environment:
+      <<: *env
+      TOKENS: ${TOKENS}
+      CONFIG: ${CONFIG:-baseline}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      domain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 20s
+      retries: 12
+    volumes: ["./results:/app/results"]
+  model:
+    build:
+      context: .
+      dockerfile: Dockerfile.model
+    profiles: ["gpu"]
+    gpus: all
+    volumes: ["weights:/root/.cache/huggingface"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8097/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 180
+  test:
+    build: .
+    profiles: ["checks"]
+    command: ["python","-m","unittest","discover","-v","-s","tests"]
+volumes:
+  pg:
+  weights:

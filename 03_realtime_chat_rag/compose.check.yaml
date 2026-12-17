@@ -1,0 +1,22 @@
+# Use only through tools/check_docker.py in an isolated, temporary project.
+services:
+  agent:
+    ports: !reset []
+    volumes: !reset []
+    environment:
+      MODEL_URL: http://test-model:8097
+      FAULTS: "1"
+    depends_on:
+      test-model:
+        condition: service_healthy
+  domain:
+    environment:
+      FAULTS: "1"
+  test-model:
+    build: .
+    command: ["uvicorn", "tools.check_http:model", "--host", "0.0.0.0", "--port", "8097"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8097/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
